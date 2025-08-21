@@ -96,6 +96,8 @@ class AnalysisResult(BaseModel):
 
 # Text Processing Utilities
 def extract_text_from_pdf(file_content: bytes) -> str:
+    if PyPDF2 is None:
+        raise HTTPException(status_code=400, detail="PDF processing not available")
     try:
         pdf_reader = PyPDF2.PdfReader(io.BytesIO(file_content))
         text = ""
